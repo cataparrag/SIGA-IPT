@@ -1,0 +1,11 @@
+# HTTPS for the production deployment (Keycloak needs a secure origin for the login).
+# Use it together with the main file:
+#   docker compose -f docker-compose.prod.yml -f docker-compose.https.yml up -d
+# The certificate is created once on the server with certbot (--cert-name siga).
+services:
+  nginx:
+    ports:
+      - "443:443"
+    volumes:
+      - ./nginx/nginx-https.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
