@@ -60,7 +60,7 @@ public class EnrollmentController {
         currentUser.checkStudentAccess(studentId);
         return enrollmentService.findAvailableSections(studentId, periodId);
     }
-
+/** esto es comentario de prueba*/
     @GetMapping("/sections/{sectionId}/enrollments")
     public List<EnrollmentResponse> findBySection(@PathVariable Long sectionId) {
         currentUser.checkTeacherAccess(sectionService.getSection(sectionId).getTeacher().getId());
